@@ -1,0 +1,21 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # build number = commit count
+      - name: Build universal app (ad-hoc signed)
+        run: SIGN_IDENTITY=- DEVELOPER_DIR="$(xcode-select -p)" ./build.sh
+      - run: ditto -c -k --keepParent build/AltTab.app build/AltTab.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AltTab
+          path: build/AltTab.zip

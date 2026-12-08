@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key><string>AltTab</string>
+    <key>CFBundleDisplayName</key><string>AltTab</string>
+    <key>CFBundleIdentifier</key><string>com.angelobaricante.alttab</string>
+    <key>CFBundleExecutable</key><string>AltTab</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>0</string>
+    <key>CFBundleVersion</key><string>0</string>
+    <key>CFBundleIconFile</key><string>AppIcon</string>
+    <key>LSMinimumSystemVersion</key><string>14.0</string>
+    <key>LSUIElement</key><true/>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>NSPrincipalClass</key><string>NSApplication</string>
+    <key>SUFeedURL</key><string>https://github.com/angelobaricante/alt-tab/releases/latest/download/appcast.xml</string>
+    <key>SUPublicEDKey</key><string>5n5VmmAOzB4BxvUUl2DE9WUVmikINlY0XKVubYQcTU8=</string>
+    <key>SUEnableAutomaticChecks</key><true/>
+    <key>NSScreenCaptureUsageDescription</key><string>AltTab captures window previews so you can see what each window contains while switching.</string>
+</dict>
+</plist>
