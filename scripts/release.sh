@@ -46,7 +46,7 @@ fi
 # --- Build ---------------------------------------------------------------------
 ./build.sh
 APP="build/AltTab.app"
-IDENTITY="$(codesign -dv "$APP" 2>&1 | awk -F= '/^Authority=/{print $2; exit}')"
+IDENTITY="$(codesign -dvv "$APP" 2>&1 | sed -n 's/^Authority=//p' | head -1)"
 [[ "$IDENTITY" == Developer\ ID* ]] || die "release builds must be signed with a Developer ID (got: ${IDENTITY:-ad-hoc})"
 BUILD="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$APP/Contents/Info.plist")"
 
