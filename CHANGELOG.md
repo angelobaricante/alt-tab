@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- Notarized by Apple, so macOS opens AltTab without the "can't verify" warning
+
 ## 1.0.0
 
 - Windows-style ⌥Tab switcher with live previews of every window, including windows on other desktops
