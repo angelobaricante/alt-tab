@@ -28,7 +28,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         permissionTimer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] t in
             guard let self, self.axTrusted else { return }
             t.invalidate()
-            self.onTrusted()
+            // A key tap created in the same process right after the grant gets keystrokes late
+            // or not at all, so start fresh: relaunch once permission arrives.
+            self.relaunch()
+        }
+    }
+
+    private func relaunch() {
+        let path = Bundle.main.bundlePath.replacingOccurrences(of: "'", with: "'\\''")
+        let task = Process()
+        task.executableURL = URL(fileURLWithPath: "/bin/sh")
+        task.arguments = ["-c", "sleep 0.5; /usr/bin/open '\(path)'"]
+        do {
+            try task.run()
+            NSApp.terminate(nil)
+        } catch {
+            onTrusted()   // couldn't relaunch; best effort in this process
         }
     }
 

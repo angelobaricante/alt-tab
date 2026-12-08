@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+- ⌥Tab works right after you allow Accessibility. AltTab now restarts itself once permission is granted, so the shortcut no longer needs a manual relaunch
+
 ## 1.0.1
 
 - Notarized by Apple, so macOS opens AltTab without the "can't verify" warning
